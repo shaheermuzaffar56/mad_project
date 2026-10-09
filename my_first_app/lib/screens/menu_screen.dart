@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/food_grid_card.dart';
 import 'about_screen.dart';
 import 'contact_screen.dart';
 import '../data/menu_data.dart';
@@ -95,15 +96,23 @@ class _MenuScreenState extends State<MenuScreen> {
                   ),
                 ),
                 // This list builds dish cards one by one as you scroll.
-                SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                    (context, index) => Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: FoodCard(
-                        item: menu[selectedCategory]![index],
-                      ),
+                // This grid builds dish cards one by one as you scroll.
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  sliver: SliverGrid(
+                    gridDelegate:
+                        const SliverGridDelegateWithMaxCrossAxisExtent(
+                          maxCrossAxisExtent:
+                              200, // each cell is at most 200 wide
+                          mainAxisSpacing: 12,
+                          crossAxisSpacing: 12,
+                          mainAxisExtent: 210, // fixed cell height
+                        ),
+                    delegate: SliverChildBuilderDelegate(
+                      (context, index) =>
+                          FoodGridCard(item: menu[selectedCategory]![index]),
+                      childCount: menu[selectedCategory]!.length,
                     ),
-                    childCount: menu[selectedCategory]!.length,
                   ),
                 ),
               ],
