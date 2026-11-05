@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'about_screen.dart';
+import 'contact_screen.dart';
 import '../data/menu_data.dart';
 import '../widgets/category_sidebar.dart';
 import '../widgets/food_card.dart';
@@ -16,27 +18,13 @@ class MenuScreen extends StatefulWidget {
 class _MenuScreenState extends State<MenuScreen> {
   String selectedCategory = "Burgers";
 
-  // Used by the AnimatedOpacity below: 1 = fully visible, 0 = invisible.
-  double contentOpacity = 1;
-
   // Runs when the user taps a category in the sidebar.
   void selectCategory(String category) {
     // Tapping the category that is already selected does nothing.
     if (category == selectedCategory) return;
 
-    // Step 1: switch the category and make the content invisible.
     setState(() {
       selectedCategory = category;
-      contentOpacity = 0;
-    });
-
-    // Step 2: right after this frame is drawn, fade the content back in.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        setState(() {
-          contentOpacity = 1;
-        });
-      }
     });
   }
 
@@ -60,8 +48,21 @@ class _MenuScreenState extends State<MenuScreen> {
               PopupMenuItem(value: "Logout", child: Text("Log out")),
             ],
             onSelected: (value) {
-              // Only "Logout" does something for now.
-              if (value == "Logout") {
+              if (value == "About") {
+                // Pushes a page on top; its AppBar back arrow calls Navigator.pop.
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const AboutScreen()),
+                );
+              } else if (value == "Contact") {
+                // Pushes a page on top; its AppBar back arrow calls Navigator.pop.
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ContactScreen(),
+                  ),
+                );
+              } else if (value == "Logout") {
                 widget.onLogout();
               }
             },
@@ -78,28 +79,21 @@ class _MenuScreenState extends State<MenuScreen> {
 
           // Right side: dishes of the selected category
           Expanded(
-            // ANIMATION 3: AnimatedOpacity
-            // Fades the dishes in whenever the category changes.
-            child: AnimatedOpacity(
-              opacity: contentOpacity,
-              duration: const Duration(milliseconds: 900),
-              curve: Curves.easeInOut,
-              child: ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  Text(
-                    selectedCategory,
-                    style: const TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                    ),
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                Text(
+                  selectedCategory,
+                  style: const TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
                   ),
-                  const SizedBox(height: 12),
-                  // "!" tells Dart this category definitely exists in the menu.
-                  for (final item in menu[selectedCategory]!)
-                    FoodCard(item: item),
-                ],
-              ),
+                ),
+                const SizedBox(height: 12),
+                // "!" tells Dart this category definitely exists in the menu.
+                for (final item in menu[selectedCategory]!)
+                  FoodCard(item: item),
+              ],
             ),
           ),
         ],

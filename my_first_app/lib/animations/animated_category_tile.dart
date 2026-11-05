@@ -22,7 +22,7 @@ class AnimatedCategoryTile extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
 
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 250),
+      duration: const Duration(milliseconds: 950),
       curve: Curves.easeInOut,
       margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       // Selected tile gets a little more padding.

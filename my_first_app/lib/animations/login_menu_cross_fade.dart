@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 // ANIMATION 1: AnimatedCrossFade
 // Smoothly fades between the login screen and the menu screen.
-class LoginMenuCrossFade extends StatelessWidget {
+class LoginMenuCrossFade extends StatefulWidget {
   final bool isLoggedIn;
   final Widget loginScreen;
   final Widget menuScreen;
@@ -15,13 +15,18 @@ class LoginMenuCrossFade extends StatelessWidget {
   });
 
   @override
+  State<LoginMenuCrossFade> createState() => _LoginMenuCrossFadeState();
+}
+
+class _LoginMenuCrossFadeState extends State<LoginMenuCrossFade> {
+  @override
   Widget build(BuildContext context) {
     // Both screens are given the full size of the phone screen.
     final screenSize = MediaQuery.of(context).size;
 
     return AnimatedCrossFade(
       duration: const Duration(milliseconds: 1500),
-      crossFadeState: isLoggedIn
+      crossFadeState: widget.isLoggedIn
           ? CrossFadeState.showSecond
           : CrossFadeState.showFirst,
       firstCurve: Curves.easeIn,
@@ -29,12 +34,12 @@ class LoginMenuCrossFade extends StatelessWidget {
       firstChild: SizedBox(
         width: screenSize.width,
         height: screenSize.height,
-        child: loginScreen,
+        child: widget.loginScreen,
       ),
       secondChild: SizedBox(
         width: screenSize.width,
         height: screenSize.height,
-        child: menuScreen,
+        child: widget.menuScreen,
       ),
     );
   }
