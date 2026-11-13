@@ -79,20 +79,33 @@ class _MenuScreenState extends State<MenuScreen> {
 
           // Right side: dishes of the selected category
           Expanded(
-            child: ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                Text(
-                  selectedCategory,
-                  style: const TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
+            child: CustomScrollView(
+              slivers: [
+                // CustomScrollView is made of slivers; this adapter holds a normal title.
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      selectedCategory,
+                      style: const TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                 ),
-                const SizedBox(height: 12),
-                // "!" tells Dart this category definitely exists in the menu.
-                for (final item in menu[selectedCategory]!)
-                  FoodCard(item: item),
+                // This list builds dish cards one by one as you scroll.
+                SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) => Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: FoodCard(
+                        item: menu[selectedCategory]![index],
+                      ),
+                    ),
+                    childCount: menu[selectedCategory]!.length,
+                  ),
+                ),
               ],
             ),
           ),
