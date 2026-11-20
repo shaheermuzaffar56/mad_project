@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:my_first_app/main.dart';
+import 'package:my_first_app/widgets/food_grid_card.dart';
 
 void main() {
   testWidgets('menu is available only after login', (
@@ -28,6 +29,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Burgers'), findsWidgets);
+
+    await tester.tap(find.byType(FoodGridCard).first);
+    await tester.pumpAndSettle();
+    expect(find.text('Freshly made to order'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
 
     await tester.tap(find.byIcon(Icons.menu));
     await tester.pumpAndSettle();

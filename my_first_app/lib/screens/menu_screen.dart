@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../widgets/food_grid_card.dart';
 import 'about_screen.dart';
 import 'contact_screen.dart';
+import 'dish_detail_screen.dart';
 import '../data/menu_data.dart';
 import '../widgets/category_sidebar.dart';
 import '../widgets/food_card.dart';
@@ -109,8 +110,22 @@ class _MenuScreenState extends State<MenuScreen> {
                           mainAxisExtent: 210, // fixed cell height
                         ),
                     delegate: SliverChildBuilderDelegate(
-                      (context, index) =>
-                          FoodGridCard(item: menu[selectedCategory]![index]),
+                      (context, index) => InkWell(
+                        borderRadius: BorderRadius.circular(12),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => DishDetailScreen(
+                                item: menu[selectedCategory]![index],
+                              ),
+                            ),
+                          );
+                        },
+                        child: FoodGridCard(
+                          item: menu[selectedCategory]![index],
+                        ),
+                      ),
                       childCount: menu[selectedCategory]!.length,
                     ),
                   ),
